@@ -13,12 +13,12 @@ The core of __EvoMBT__ is the generation of the abstract test cases from a given
 The other steps of the MBT cycle, i.e., abstraction of the model, concretisation, and execution on the SUT, are specific to the particular SUT. __EvoMBT__ has built-in support for the 3D game [Lab Recruits](https://github.com/iv4xr-project/labrecruits) [[2]](#2) and for the  [BeamNG.tech](www.beamng.tech) driving simulator [[3]](#3).
 
 - [First run](Home.md#firstRun)
-- [__EvoMBT__ output](Home.md#output)
-- [Traffic light example](Home.md#trafficLightExample)
+- [__EvoMBT__ output](Home#output)
+- [Traffic light example](Home#trafficLightExample)
 - [Lab Recruits support](./LabRecruits)
 - [BeamNG.tech support](./BeamNG)
 - Using __EvoMBT__ as a Java library
-- [References](Home.md#references)
+- [References](Home#references)
 
 ### First run  <a name="firstRun"></a>
 
