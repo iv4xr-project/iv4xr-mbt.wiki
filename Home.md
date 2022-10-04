@@ -38,7 +38,7 @@ and creates the folder *mbt-files*, with two subfolders: *tests* and *statistics
 Let us consider a more complex example, an EFSM describing a traffic light at a pedestrian
 crosswalk (see pag. 60 of [[4]](#4)). Here, a graphical representation of the EFSM model
 
-![Traffic light EFSM](./fig310.png)
+![](https://github.com/iv4xr-project/iv4xr-mbt/wiki/fig310.png)
 
 
 ### __EvoMBT__ parameters <a name="pars"></a>
