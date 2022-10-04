@@ -14,11 +14,11 @@ The other steps of the MBT cycle, i.e., abstraction of the model, concretisation
 
 - [First run](https://github.com/iv4xr-project/iv4xr-mbt/wiki#first-run--)
 - [__EvoMBT__ output](https://github.com/iv4xr-project/iv4xr-mbt/wiki#evombt-output-)
-- [Traffic light example](Home#trafficLightExample)
+- [Traffic light example](https://github.com/iv4xr-project/iv4xr-mbt/wiki#traffic-light-example-)
 - [Lab Recruits support](./LabRecruits)
 - [BeamNG.tech support](./BeamNG)
 - Using __EvoMBT__ as a Java library
-- [References](Home#references)
+- [References](https://github.com/iv4xr-project/iv4xr-mbt/wiki#references-)
 
 ### First run  <a name="firstRun"></a>
 
