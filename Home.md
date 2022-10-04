@@ -13,8 +13,9 @@ The core of __EvoMBT__ is the generation of the abstract test cases from a given
 The other steps of the MBT cycle, i.e., abstraction of the model, concretisation, and execution on the SUT, are specific to the particular SUT. __EvoMBT__ has built-in support for the 3D game [Lab Recruits](https://github.com/iv4xr-project/labrecruits) [[2]](#2) and for the  [BeamNG.tech](www.beamng.tech) driving simulator [[3]](#3).
 
 - [First run](https://github.com/iv4xr-project/iv4xr-mbt/wiki#first-run--)
-- [__EvoMBT__ output](https://github.com/iv4xr-project/iv4xr-mbt/wiki#evombt-output-)
 - [Traffic light example](https://github.com/iv4xr-project/iv4xr-mbt/wiki#traffic-light-example-)
+- [__EvoMBT__ parameters](https://github.com/iv4xr-project/iv4xr-mbt/wiki#evombt-parameters-)
+- [__EvoMBT__ output](https://github.com/iv4xr-project/iv4xr-mbt/wiki#evombt-output-)
 - [Lab Recruits support](./LabRecruits)
 - [BeamNG.tech support](./BeamNG)
 - Using __EvoMBT__ as a Java library
@@ -26,10 +27,26 @@ To have a flavor of EvoMBT run the following command
 
 > java -jar EvoMBT.jar -sbt
 
+If all works correctly, the tool prints the message 
+
+> Final coverage: 100.0%
+
+and creates the folder *mbt-files*, with two subfolders: *tests* and *statistics*.
+
+### Traffic light example <a name="trafficLightExample"></a>
+
+Let us consider a more complex example, an EFSM describing a traffic light at a pedestrian
+crosswalk (see pag. 60 of [[4]](#4)). Here, a graphical representation of the EFSM model
+
+![Traffic light EFSM](./fig310.png)
+
+
+### __EvoMBT__ parameters <a name="pars"></a>
+
 ### __EvoMBT__ output <a name="output"></a>
 
 
-### Traffic light example <a name="trafficLightExample"></a>
+
 
 
 
@@ -50,3 +67,6 @@ R. Ferdous, C. Hung, F. M. Kifetew, D. Prandi, A. Susi.
 *EvoMBT*.
 15th IEEE/ACM International Workshop on Search-Based Software Testing (tool competition), SBST@ICSE 2022.
 [doi:10.1145/3526072.3527534](https://ieeexplore.ieee.org/document/9810734).
+
+<a id="4">[4]</a> 
+Lee, E. A., & Seshia, S. A. (2011). *Introduction to embedded systems*. A cyber-physical systems approach, 499. ISBN 978-0-557-70857-4.
