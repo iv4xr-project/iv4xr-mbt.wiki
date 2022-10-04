@@ -15,8 +15,8 @@ The other steps of the MBT cycle, i.e., abstraction of the model, concretisation
 - [First run](Home.md#firstRun)
 - [__EvoMBT__ output](Home.md#output)
 - [Traffic light example](Home.md#trafficLightExample)
-- [Lab Recruits support](LabRecruits.md)
-- [BeamNG.tech support](BeamNG.md)
+- [Lab Recruits support](./LabRecruits)
+- [BeamNG.tech support](./BeamNG)
 - Using __EvoMBT__ as a Java library
 - [References](Home.md#references)
 
