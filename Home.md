@@ -36,10 +36,35 @@ and creates the folder *mbt-files*, with two subfolders: *tests* and *statistics
 ### Traffic light example <a name="trafficLightExample"></a>
 
 Let us consider a more complex example, an EFSM describing a traffic light at a pedestrian
-crosswalk (see pag. 60 of [[4]](#4)). Here, a graphical representation of the EFSM model
+crosswalk (see pag. 60 of [[4]](#4)). Here, a graphical representation of the EFSM model 
 
 ![](https://github.com/iv4xr-project/iv4xr-mbt/wiki/fig310.png)
 
+The model includes four states, red, green, yellow, and pending, and an internal variable count. 
+The time explicit, i.e.,  each transition consumes a unit of time (seconds for instance). 
+The system starts in red and waits 60s seconds checking the variable count and then moves to green. Then,
+the system waits for pedestrians. When a pedestrian arrives, if the count is less than 60s, the system goes to pending, letting the pedestrian 
+wait for the count to reach 60. Instead, if the traffic light was green for at least 60s, the light becomes yellow for 5 seconds before going to red. The EFSM has also outputs that correspond to light colours.
+
+To run test generation for the traffic light EFSM above, run
+
+> java -jar EvoMBT -sbt -Dsut_efsm=examples.traffic_light
+
+This command performs test generation on transition coverage criteria for traffic light EFSM model using MOSA algorithm with 60s of time budget. Subfolder *mbt-files\tests\examples.traffic_light\MOSA* contains abstract tests generated. An example of a test case generated is reported [here](./example_traffic_light_test.txt). The test performs 60 times the self-loop in state red, making the variable count reach the value of 60. Then, the system goes from red to green and starts waiting for a pedestrian. After 24 cycles, the system receives the input from the pedestrian and goes to state pending. To have a value of count=60, which allows the system to move to the state yellow, the system stays in the state pending for 35 cycles. Finally, the system cycles 5 times in state yellow and then returns to state red. 
+
+Likely, the test generation reaches 100% of coverage, i.e., all the transitions are covered. However, the search has a stochastic component and it could be that different values are obtained. To make the experiments almost[^a] repeatable, we could specify the seed of the random generator used by __EvoMBT__     
+
+> java -jar EvoMBT -sbt -Dsut_efsm=examples.traffic_light -Drandom_seed=1234
+
+With random seed 1234, __EvoMBT__ generates nine test cases that can be found in the folder mbt-files. 
+
+By default, __EvoMBT__ uses MOSA test generation strategy, but it is possible to turn on the random search.
+
+> java -jar EvoMBT -random -Dsut_efsm=examples.traffic_light -Drandom_seed=094309
+
+With the default time budget (60s), random search reaches a coverage of 11%, i.e., 1/9 transitions are covered. In particular, only the self-loop transition in state red is covered, as, to go from red to green, the random search has to select the red state self-loop at least 60 times consecutively, quite an unlikely event. 
+
+Using the traffic light example, we will explore the main __EvoMBT__ input parameters in the next section. 
 
 ### __EvoMBT__ parameters <a name="pars"></a>
 
@@ -70,3 +95,6 @@ R. Ferdous, C. Hung, F. M. Kifetew, D. Prandi, A. Susi.
 
 <a id="4">[4]</a> 
 Lee, E. A., & Seshia, S. A. (2011). *Introduction to embedded systems*. A cyber-physical systems approach, 499. ISBN 978-0-557-70857-4.
+
+
+[^a]: due to rounding, there could be exceptions.
