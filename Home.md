@@ -52,7 +52,7 @@ To run test generation for the traffic light EFSM above, run
 
 This command performs test generation on transition coverage criteria for traffic light EFSM model using MOSA algorithm with 60s of time budget. Subfolder *mbt-files\tests\examples.traffic_light\MOSA* contains abstract tests generated. An example of a test case generated is reported [here](./example_traffic_light_test.txt). The test performs 60 times the self-loop in state red, making the variable count reach the value of 60. Then, the system goes from red to green and starts waiting for a pedestrian. After 24 cycles, the system receives the input from the pedestrian and goes to state pending. To have a value of count=60, which allows the system to move to the state yellow, the system stays in the state pending for 35 cycles. Finally, the system cycles 5 times in state yellow and then returns to state red. 
 
-Likely, the test generation reaches 100% of coverage, i.e., all the transitions are covered. However, the search has a stochastic component and it could be that different values are obtained. To make the experiments almost[^a] repeatable, we could specify the seed of the random generator used by __EvoMBT__     
+Likely, the test generation reaches 100% of coverage, i.e., all the transitions are covered. However, the search has a stochastic component and it could be that different values are obtained. To make the experiments almost[<sup>a</sup>](#1) repeatable, we could specify the seed of the random generator used by __EvoMBT__     
 
 > java -jar EvoMBT -sbt -Dsut_efsm=examples.traffic_light -Drandom_seed=1234
 
@@ -96,5 +96,6 @@ R. Ferdous, C. Hung, F. M. Kifetew, D. Prandi, A. Susi.
 <a id="4">[4]</a> 
 Lee, E. A., & Seshia, S. A. (2011). *Introduction to embedded systems*. A cyber-physical systems approach, 499. ISBN 978-0-557-70857-4.
 
+### Notes
 
-[^a]: due to rounding, there could be exceptions.
+<a id="a">a.</a>  due to rounding, there could be exceptions.
