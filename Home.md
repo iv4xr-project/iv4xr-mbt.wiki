@@ -20,7 +20,7 @@ The other steps of the MBT cycle, i.e., abstraction of the model, concretisation
 - [__EvoMBT__ parameters](https://github.com/iv4xr-project/iv4xr-mbt/wiki#evombt-parameters-)
 - [Lab Recruits support](./LabRecruits)
 - [BeamNG.tech support](./BeamNG)
-- Using __EvoMBT__ as a Java library
+- [Using __EvoMBT__ as a Java library](./DeveloperGuide)
 - [References](https://github.com/iv4xr-project/iv4xr-mbt/wiki#references-)
 
 ### First run  <a name="firstRun"></a>
