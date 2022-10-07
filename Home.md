@@ -16,8 +16,8 @@ The other steps of the MBT cycle, i.e., abstraction of the model, concretisation
 
 - [First run](https://github.com/iv4xr-project/iv4xr-mbt/wiki#first-run--)
 - [Traffic light example](https://github.com/iv4xr-project/iv4xr-mbt/wiki#traffic-light-example-)
-- [__EvoMBT__ parameters](https://github.com/iv4xr-project/iv4xr-mbt/wiki#evombt-parameters-)
 - [__EvoMBT__ output](https://github.com/iv4xr-project/iv4xr-mbt/wiki#evombt-output-)
+- [__EvoMBT__ parameters](https://github.com/iv4xr-project/iv4xr-mbt/wiki#evombt-parameters-)
 - [Lab Recruits support](./LabRecruits)
 - [BeamNG.tech support](./BeamNG)
 - Using __EvoMBT__ as a Java library
@@ -68,9 +68,66 @@ With the default time budget (60s), random search reaches a coverage of 11%, i.e
 
 Using the traffic light example, we will explore the main __EvoMBT__ input parameters in the next section. 
 
+### __EvoMBT__ output <a name="output"></a>
+
+By default, __EvoMBT__ creates a folder named mbt-files in the same location  __EvoMBT__ is run. Folder mbt-files contains folders statistics and tests.
+
+#### __EvoMBT__ statistics
+
+Folder statistics contains the file *statistics.csv*, that collects data about the test case generation process. Each time __EvoMBT__ runs, execution statistics are appended to this file. The file has 15 columns:
+
+- *id*: a unique id to retrieve the generated tests in folder tests. There could be multiple lines with the same id, representing snapshots of the same generation process;
+- *covered_goals*: number of covered goals;
+- *sut*: SUT under test;
+- *coverage*: fraction of covered goals;
+- *tests*: number of generated test cases;
+- *budget*: total budget (in seconds) for the test generation project (default 60s);
+- *consumed_budget*: budget consumed until the current snapshot. Given an id, the consumed represent the time at which __EvoMBT__ taks a snapshot of the generation process. By default, __EvoMBT__ takes a snapshot each 10s;
+- *fitness_evaluations*: number of times the fitness function is evaluated;
+- *feasible_paths*: total number of feasible paths found on the current EFSM;
+- *feasible_rate*: estimate of the fraction of feasible paths of the current EFSM;
+- *algorithm*: search strategy used;
+- *criteria*: coverage criteria used;
+- *random_seed*: seed of the random number generator;
+- *lr_seed*: Lab Recruits specific random seed.
+
+File *statistics.csv* gives an overview of the test generation process and allows to evaluate test generation performances. Many parameters, as *budget* or *algorithm* can be customized (see  [__EvoMBT__ parameters](https://github.com/iv4xr-project/iv4xr-mbt/wiki#evombt-parameters-)).
+
+#### __EvoMBT__ tests
+
+Folder tests has a subfolder for each considered SUT.  Within each SUT subfolder, there is a folder for each used algorithm. Within each algorithm subfolder, there is a folder for each experiment with a random generated name that correspond to the column *id* in *statistics.csv* file. In this way, it is possible to associate each generated test suite the proper examples. Let's consider an example of tests folder. 
+
+- tests
+  - cps.beamng_custom_model
+    - MONOTONIC_GA
+      - 1665064599362  
+    - MOSA
+      - 1665064575554
+      - 1665064873863
+  - examples.traffic_light
+    - MOSA
+      - 1664972192380
+      - 1664972196360
+    - RANDOM
+      - 1664973161266
+      - 1664973266802
+      - 1664973351541
+  - labrecruits.random_simple
+    - MU_LAMBDA_EA
+      - 1665064741562
+      
+This tests folder represents a situation where three SUT are tested. 
+For cps.beamng_custom_model there is a run with monotonic genetic algorithm and two with MOSA. For examples.traffic_light, there are two runs with MOSA and three runs with RANDOM. Finally, there is a run for labrecruits.random_simple SUT using mu,lambda evlutionary algorithm.
+
+
+
+
+
 ### __EvoMBT__ parameters <a name="pars"></a>
 
-### __EvoMBT__ output <a name="output"></a>
+
+
+
 
 
 
