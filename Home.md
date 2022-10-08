@@ -120,23 +120,41 @@ Folder *tests* has a subfolder for each considered SUT.  Within each SUT subfold
       - 1665064741562
       
 This tests folder represents a situation where three SUT are tested. 
-For cps.beamng_custom_model there is a run with monotonic genetic algorithm and two with MOSA. For examples.traffic_light, there are two runs with MOSA and three runs with RANDOM. Finally, there is a run for labrecruits.random_simple SUT using mu,lambda evlutionary algorithm.
+For cps.beamng_custom_model there is a run with monotonic genetic algorithm and two with MOSA. For examples.traffic_light, there are two runs with MOSA and three runs with RANDOM. Finally, there is a run for labrecruits.random_simple SUT using mu,lambda evolutionary algorithm.
 
 
 
 
 
 ### __EvoMBT__ parameters <a name="pars"></a>
+__EvoMBT__ has a number of parameters that can be exposed by using the `-help` option:
+>java -jar target/EvoMBT-x.x.x-jar-with-dependencies.jar -help
+The main parameters are the following:
 
+- `-sbt`: __EvoMBT__ uses *test case* based search algorithms for test generation. By default the *MOSA* algorithm is used, but a different algorithm can be provided as `-Dalgorithm=<AlgorithmName>`
 
+- `-wholesuite`: __EvoMBT__ uses *whole test suite* based search algorithm for test generation.
 
+- `-random`:  __EvoMBT__ uses random test generation strategy
 
+- `-exec_on_sut`: execute tests on the actual system under test, by default supported for [Lab Recruits](https://github.com/iv4xr-project/labrecruits). Additional parameters need to be supplied (e.g., path to SUT executable), detailed below.
 
+- `-sut_exec_dir,--sut_exec_dir <arg>`: (currently only for Lab Recruits) path to the gym folder containing the Lab Recruits executables. Binaries distributed for Windows, Linux, and Mac.
 
+- `-sut_executable,--sut_executable <arg>`: (currently only for Lab Recruits) path to the csv file describing the level of the game under test.
 
+- `-tests_dir,--tests_dir <arg>`: (currently only for Lab Recruits) path to the folder containing tests to be executed on the SUT
+ 
+- `-agent_name,--agent_name <arg>`: (currently only for Lab Recruits) name of the agent in the level, defaults to 'Agent1'
 
+- `-max_cycles,--max_cycles <arg>`: (currently only for Lab Recruits) maximum number of update cycles the agent is allowed for executing a given goal
 
+- `-mutation_analysis`: (currently only for Lab Recruits) run mutation analysis on the actual system under test. Use `-Dmax_number_mutations=X` to run on at most *X mutations*. (Default 10)
 
+- `-silent_mode`: save only execution statistics. Model and tests are not saved on disc. This could be particularly useful when running a large number of experiments hence the generated data could occupy a large amount of space on disk.
+
+In addition to the above high-level parameters, __EvoMBT__ has a number of other parameters that can be set using the syntax 
+`-D<parameter_name>=<parameter_value>`. Any number of parameters could be passed at a time by repeating the parameter-value pair as: `-Dparam1=val1 -Dparam2=val2 -DparamN=valN`. For a full list of the parameters that can be set in this way, please refer to the [MBTProperties](https://github.com/iv4xr-project/iv4xr-mbt/blob/master/src/main/java/eu/fbk/iv4xr/mbt/MBTProperties.java) class.
 
 
 ### References <a name="references"></a>
