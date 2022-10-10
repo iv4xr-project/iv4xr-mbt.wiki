@@ -225,6 +225,41 @@ trafficLightEFSM = trafficLightEFSMBuilder
 ```
 Class EFSMBuilder builds an EFSM by adding all transitions. For each transition, the user specifies the source and target state. The build method requires initial state (red), initial EFSM context (tlContext), and parameter generator (parameterGenerator). Class TrafficLightParameterGenerator extends EFSMParameterGenerator and implements the method getRandom, that returns a random parameter for the EFSM. Parameter generator is not currently used by __EvoMBT__ and TrafficLightParameterGenerator simply returns a null value. 
 
-
+For full specification refers to [traffic light model](https://github.com/iv4xr-project/iv4xr-mbt/blob/master/src/main/java/eu/fbk/iv4xr/mbt/efsm/examples/TrafficLight.java). 
 
 ### Run test generation
+
+This section shows how to generate test cases programmatically to integrate __EvoMBT__ in a custom model based testing cycle. We will refer to test [trafficLightSearchTest](https://github.com/iv4xr-project/iv4xr-mbt/blob/master/src/test/java/eu/fbk/iv4xr/mbt/strategy/SearchBasedStrategyTest.java).
+
+The first step involves defining the parameters of the test case generation from [MBTProperties](https://github.com/iv4xr-project/iv4xr-mbt/blob/master/src/main/java/eu/fbk/iv4xr/mbt/MBTProperties.java) class.
+
+Select the SUT.
+```java
+MBTProperties.SUT_EFSM = "examples.traffic_light";
+```
+Set the coverage criterion.
+```java
+MBTProperties.MODELCRITERION = new ModelCriterion[] {
+  ModelCriterion.TRANSITION
+};
+```
+Set the time budget in seconds.
+```java
+MBTProperties.SEARCH_BUDGET = 120l;
+```
+Select a search algorithm, NSGAII for instance.
+```java
+MBTProperties.ALGORITHM = Algorithm.NSGAII;
+```
+Set seed for the random generator to enable repeatability.
+```java
+MBTProperties.RANDOM_SEED = 4328213l;
+```
+
+Then, a user only needs to call search based strategy and generate test casea.
+```java
+SearchBasedStrategy sbStrategy = new SearchBasedStrategy<>();
+SuiteChromosome generatedTests = sbStrategy.generateTests();
+List<MBTChromosome> testChromosomes = generatedTests.getTestChromosomes();
+```
+List testChromosomes contains all generated test cases that can be further manipulated. For instance, in the case of [Lab Recruits](./LabRecruits), test cases are transformed into [aplib](https://github.com/iv4xr-project/aplib) goals that can be executed directly in the game.
