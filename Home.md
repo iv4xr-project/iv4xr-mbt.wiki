@@ -18,8 +18,10 @@ The other steps of the MBT cycle, i.e., abstraction of the model, concretisation
 - [Traffic light example](https://github.com/iv4xr-project/iv4xr-mbt/wiki#traffic-light-example-)
 - [__EvoMBT__ output](https://github.com/iv4xr-project/iv4xr-mbt/wiki#evombt-output-)
 - [__EvoMBT__ parameters](https://github.com/iv4xr-project/iv4xr-mbt/wiki#evombt-parameters-)
-- [Lab Recruits support](./LabRecruits)
-- [BeamNG.tech support](./BeamNG)
+- Supported systems
+  - [Lab Recruits](./LabRecruits)
+  - [BeamNG.tech](./BeamNG)
+  - [Space Engineers](./SpaceEngineers)
 - [Using __EvoMBT__ as a Java library](./DeveloperGuide)
 - [References](https://github.com/iv4xr-project/iv4xr-mbt/wiki#references-)
 
