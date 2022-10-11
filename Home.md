@@ -27,7 +27,9 @@ The other steps of the MBT cycle, i.e., abstraction of the model, concretisation
 
 ### First run  <a name="firstRun"></a>
 __EvoMBT__ build is managed by Maven, and it should suffice to run the following command from the project root:
+
 > mvn clean package -DskipTests
+
 which should perform a basic build and produce an executable jar `EvoMBT-x.x.x-jar-with-dependencies.jar` in the `target` folder. This build does not run the regression test suite of __EvoMBT__. It is however recommended to run the build with the regression suite at least once (i.e., run the build command omitting the `-DskipTests` flag).
 
 To have a flavour of EvoMBT run the following command
