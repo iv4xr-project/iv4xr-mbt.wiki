@@ -229,13 +229,25 @@ For full specification refers to [traffic light model](https://github.com/iv4xr-
 
 ### Run test generation
 
-This section shows how to generate test cases programmatically to integrate __EvoMBT__ in a custom model based testing cycle. We will refer to test [trafficLightSearchTest](https://github.com/iv4xr-project/iv4xr-mbt/blob/master/src/test/java/eu/fbk/iv4xr/mbt/strategy/SearchBasedStrategyTest.java).
+This section shows how to generate test cases programmatically to integrate __EvoMBT__ in a custom model based testing cycle. An example is implemented in test  [trafficLightSearchTest](https://github.com/iv4xr-project/iv4xr-mbt/blob/master/src/test/java/eu/fbk/iv4xr/mbt/strategy/SearchBasedStrategyTest.java).
 
-The first step involves defining the parameters of the test case generation from [MBTProperties](https://github.com/iv4xr-project/iv4xr-mbt/blob/master/src/main/java/eu/fbk/iv4xr/mbt/MBTProperties.java) class.
+The interface EFSMProvider is the entry point to add a custom model to EvoMBT
+```java
+public interface EFSMProvider {
+	/**
+	 * Every implementation must return a valid EFSM model.
+	 */
+	public EFSM getModel ();
+
+}
+```
+The __fully qualified name__ of the class implementing EFSMProvider is used to access the model. Suppose, for instance, to create a class [TrafficLight](https://github.com/iv4xr-project/iv4xr-mbt/blob/master/src/main/java/eu/fbk/iv4xr/mbt/efsm/examples/TrafficLight.java) that implements EFSMProvider and returns the traffic light model described above.
+
+The first step to use __EvoMBT__ to generate test cases for the traffic light model involves defining the parameters of the test case generation from [MBTProperties](https://github.com/iv4xr-project/iv4xr-mbt/blob/master/src/main/java/eu/fbk/iv4xr/mbt/MBTProperties.java) class.
 
 Select the SUT.
 ```java
-MBTProperties.SUT_EFSM = "examples.traffic_light";
+MBTProperties.SUT_EFSM = "eu.fbk.iv4xr.mbt.efsm.examples.TrafficLight";
 ```
 Set the coverage criterion.
 ```java
@@ -263,3 +275,10 @@ SuiteChromosome generatedTests = sbStrategy.generateTests();
 List<MBTChromosome> testChromosomes = generatedTests.getTestChromosomes();
 ```
 List testChromosomes contains all generated test cases that can be further manipulated. For instance, in the case of [Lab Recruits](./LabRecruits), test cases are transformed into [aplib](https://github.com/iv4xr-project/aplib) goals that can be executed directly in the game.
+
+#### Example project
+Folder src/test/resources contains an example of projects [modelfactory](https://github.com/iv4xr-project/iv4xr-mbt/tree/master/src/test/resources/mymodel) that uses __EvoMBT__ as a Java library. The [pom file](https://github.com/iv4xr-project/iv4xr-mbt/blob/master/src/test/resources/mymodel/pom.xml) imports __EvoMBT__ and allows using __EvoMBT__ main to run test generation from command line. The project contains only the class MyModel that implements EFSMProvider. Once compiled with maven, it suffices to execute
+
+> java -jar target\modelfactory-0.0.1-SNAPSHOT-jar-with-dependencies.jar -sbt -Dsut_efsm=modelfactory.MyModel
+
+Note that the sut_efsm requires the fully qualified name of the class. 
