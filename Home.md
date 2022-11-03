@@ -1,6 +1,6 @@
 ## __EvoMBT__
 
-Welcome to tge __EvoMBT__ wiki!
+Welcome to the __EvoMBT__ wiki!
 
 __EvoMBT__ implements the Model-Based Testing generation cycle that comprises four steps
 
