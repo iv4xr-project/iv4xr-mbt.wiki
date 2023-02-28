@@ -4,7 +4,7 @@ Welcome to the __EvoMBT__ wiki!
 
 __EvoMBT__ implements the Model-Based Testing generation cycle that comprises four steps
 
-1. abstract the system under test (SUT)  in an appropriate model. __EvoMBT__ uses Extended Finite State Machines (EFSMs) [[1]](#1) as the modelling formalism to capture the behaviour fo SUT;
+1. abstract the system under test (SUT)  in an appropriate model. __EvoMBT__ uses Extended Finite State Machines (EFSMs) [[1]](#1) as the modelling formalism to capture the behaviour of the SUT;
 2. derive abstract test cases from the model;
 3. concretise the abstract test cases generated on the EFMS in a format that the SUT can understand;
 4. execute the concrete test case on the SUT.
