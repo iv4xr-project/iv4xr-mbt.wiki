@@ -9,7 +9,7 @@ The execution of test cases on Space Engineers requires a valid installation of 
 ### Test cases generation
 Generation of abstract test cases for Space Engineers is performed with the following command
 ```
-java -jar target/EvoMBT-x.x.x-jar-with-dependencies.jar -sbt -Dsut_efsm=labrectruits.random_medium
+java -jar target/EvoMBT-x.x.x-jar-with-dependencies.jar -sbt -Dsut_efsm=labrecruits.random_medium
 ```
 ***EvoMBT*** output folder follows the same structure defined in the dedicated [wiki page](https://github.com/iv4xr-project/iv4xr-mbt/wiki#evombt-output-).
 
