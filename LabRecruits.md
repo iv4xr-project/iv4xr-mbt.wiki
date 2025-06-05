@@ -7,7 +7,7 @@ Lab Recruits test generation performs the following two steps:
 
 Test generation is triggered with the following command:
 
-> java -jar java -jar target/EvoMBT-x.x.x-jar-with-dependencies.jar -sbt -Dalgorithm=algorithm -Dsearch_budget=budget -Dsut_efsm=sut -Drandom_seed=seed -Dmodelcriterion=criterion -Dshow_progress=progress
+> java -jar target/EvoMBT-x.x.x-jar-with-dependencies.jar -sbt -Dalgorithm=algorithm -Dsearch_budget=budget -Dsut_efsm=sut -Drandom_seed=seed -Dmodelcriterion=criterion -Dshow_progress=progress
 
 where:
 
