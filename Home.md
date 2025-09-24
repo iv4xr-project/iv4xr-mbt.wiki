@@ -22,6 +22,7 @@ The other steps of the MBT cycle, i.e., abstraction of the model, concretisation
   - [Lab Recruits](./LabRecruits)
   - [BeamNG.tech](./BeamNG)
   - [Space Engineers](./SpaceEngineers)
+  - [Minecraft](./Minecraft)
 - [Using __EvoMBT__ as a Java library](./DeveloperGuide)
 - [References](https://github.com/iv4xr-project/iv4xr-mbt/wiki#references-)
 
